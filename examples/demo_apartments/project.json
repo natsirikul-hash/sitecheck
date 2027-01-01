@@ -1,0 +1,26 @@
+{
+ "name": "Demo apartments (fictional lot, Maui rules)",
+ "location": {
+  "lat": 20.89,
+  "lon": -156.5
+ },
+ "code": {
+  "edition": "model/IBC_2018",
+  "occupancy": "R-2",
+  "sprinkler": "S13R",
+  "construction_type": "VA"
+ },
+ "wind": {
+  "from_deg": 45,
+  "label": "NE trade winds",
+  "source": "general knowledge, replace with local data"
+ },
+ "code_layers": [
+  "state/HI/building",
+  "local/HI-Maui/building",
+  "local/HI-Maui/energy",
+  "zoning/HI-Maui/B-2"
+ ],
+ "interpretations": "HI-Maui",
+ "extra_findings": []
+}

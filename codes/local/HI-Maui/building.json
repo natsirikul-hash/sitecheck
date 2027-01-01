@@ -1,0 +1,50 @@
+{
+ "id": "local/HI-Maui/building",
+ "layer": "county",
+ "jurisdiction": "Maui County, HI",
+ "title": "Maui County Building Code MCC 16.26C (Ord. 5508) and administrative code 16.25 (Ord. 5507)",
+ "sources": [
+  {
+   "doc": "Ord. 5508, MCC 16.26C",
+   "effective": "2023-10-28",
+   "user_supplied": true
+  },
+  {
+   "doc": "Ord. 5507, MCC 16.25",
+   "user_supplied": true
+  }
+ ],
+ "adopts": "model/IBC_2018",
+ "last_checked": "2026-12-21",
+ "verified": true,
+ "recheck_after_days": 365,
+ "findings": [
+  {
+   "status": "CLEAR",
+   "section": "MCC 16.26C (Ord. 5508)",
+   "message": "Adopts IBC 2018 with county amendments; no amendments to Chapter 5 (504, 506), so the IBC 2018 height/area tables apply as published."
+  },
+  {
+   "status": "CLEAR",
+   "section": "16.26C.903.2.8 sprinklers",
+   "message": "Automatic sprinklers required throughout buildings with a Group R fire area; the HRS 46-19.8 exception covers detached one- and two-family dwellings only. An R-2 building must be sprinklered (S13R or S)."
+  },
+  {
+   "status": "INTERPRET",
+   "section": "16.26C.705.1 exterior walls",
+   "message": "Exterior wall rules (fire separation distance, openings) have an exception for lands owned by the State of Hawaii and County of Maui with building official approval.",
+   "question": "If this parcel is publicly owned: does the 16.26C.705.1 exception apply to it?",
+   "proposed": "Design to Table 705.8 and treat the exception as a bonus only if approved."
+  },
+  {
+   "status": "CLEAR",
+   "section": "16.26C.1100 accessibility",
+   "message": "IBC Chapter 11 is replaced: HRS 103-50 / DCAB document review for State and County projects, the ADA Standards for Accessible Design, and HUD Fair Housing Act safe harbors. ICC A117.1 is not the adopted standard."
+  },
+  {
+   "status": "CLEAR",
+   "section": "16.26C.1202 ventilation",
+   "message": "Natural ventilation per 1202.5 is allowed (the 5 ACH mechanical-ventilation trigger is removed); unvented attics are allowed where the design professional finds it beneficial."
+  }
+ ]
+}

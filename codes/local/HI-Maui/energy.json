@@ -1,0 +1,27 @@
+{
+ "id": "local/HI-Maui/energy",
+ "layer": "county",
+ "jurisdiction": "Maui County, HI",
+ "title": "Maui County Energy Code MCC 16.16C (Ord. 5455), IECC 2018 + state amendments",
+ "sources": [
+  {
+   "doc": "Ord. 5455, MCC 16.16C",
+   "user_supplied": true
+  }
+ ],
+ "last_checked": "2026-12-21",
+ "verified": true,
+ "recheck_after_days": 365,
+ "findings": [
+  {
+   "status": "CLEAR",
+   "section": "MCC 16.16C R401.2.1 tropical zone",
+   "message": "Residential buildings below 5,000 ft are deemed to comply if: no more than half of each unit is air-conditioned, no heating, renewable energy supplies at least 90% of water heating, operable windows give at least 14% of each room's floor area, bedrooms have exterior walls facing two directions, bedroom doors can be held open, ceiling fans or rough-ins, roof R-19 (or R-13 with a listed cool roof), roof slope at least 1/4 in per ft."
+  },
+  {
+   "status": "CLEAR",
+   "section": "MCC 16.16C C406.10 EV",
+   "message": "EV readiness applies only where a new multi-unit building adds 8 or more stalls; for affordable units at or below 100% AMI no charger-ready stalls are required."
+  }
+ ]
+}

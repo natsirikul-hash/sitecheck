@@ -1,0 +1,4 @@
+layer,jurisdiction,source_document,applies_to,data_file,verified,notes
+model_code,ICC,IBC 2018,building code base,model/IBC_2018,FALSE,Enforced by Maui County since 2023-10-28; table values not shipped
+county,Maui,MCC 16.26C (Ord. 5508),amendments,local/HI-Maui/building,TRUE,
+zoning,Maui,MCC 19.18 B-2,zoning,zoning/HI-Maui/B-2,FALSE,Height limit needs confirming

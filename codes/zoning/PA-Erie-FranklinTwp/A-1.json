@@ -1,0 +1,142 @@
+{
+ "id": "zoning/PA-Erie-FranklinTwp/A-1",
+ "layer": "zoning",
+ "jurisdiction": "Franklin Township, Erie County, PA",
+ "title": "A-1 Agriculture (with A-2 Conservation overlay), Zoning Ordinance 1-2015",
+ "sources": [
+  {
+   "doc": "Zoning Ordinance 1-2015",
+   "url": "https://franklintownship.info/wp-content/uploads/2016/02/Zoning-Ordinance-1-2015.pdf"
+  },
+  {
+   "doc": "Zoning Map 2015",
+   "url": "https://franklintownship.info/wp-content/uploads/2016/02/ZoningMap2015_ArchD.pdf"
+  },
+  {
+   "doc": "Amendment 3-2018 (scan)",
+   "url": "https://franklintownship.info/wp-content/uploads/2020/08/Zoning-Ordinance-Amendment-3-of-2018.pdf"
+  }
+ ],
+ "last_checked": "2026-12-21",
+ "verified": false,
+ "recheck_after_days": 365,
+ "notes": "2015 values read by text extraction (check the Sec. 205 table by eye before a permit); map and amendment 3-2018 read by eye.",
+ "findings": [
+  {
+   "status": "CLEAR",
+   "section": "205 front yard",
+   "message": "50 ft from the road right-of-way line (Art. 7, lot lines), which is 75 ft from the centreline of a 50 ft right-of-way."
+  },
+  {
+   "status": "CLEAR",
+   "section": "205 notes 6-7",
+   "message": "A-1 side yard can drop to 15 ft and rear yard to 25 ft with conditional use approval by the Supervisors."
+  },
+  {
+   "status": "CLEAR",
+   "section": "303.1",
+   "message": "Porches, carports, balconies and raised platforms may not project into required yards. Paved terraces without walls or roof may (303.2)."
+  },
+  {
+   "status": "CLEAR",
+   "section": "Art. 7 structure / 303.2",
+   "message": "Sidewalks, drives, fences and porches without a roof or enclosed sides are left out of the definition of structure, so a walkway or an unroofed paved terrace at ground level may be in a front, side or rear yard."
+  },
+  {
+   "status": "INTERPRET",
+   "section": "303.1 raised deck without roof",
+   "message": "303.1 keeps platforms above grade out of required yards, but Art. 7 leaves open porches out of 'structure'. Ask the Zoning Officer how high paving or an open deck may stand above the ground in a yard, and if a zoning permit is needed (402).",
+   "question": "How high above the ground may paving or an open deck without a roof stand in a required yard, and does it need a zoning permit (402)?",
+   "proposed": "Keep raised decks out of the required yards; only paving at ground level goes in a yard until the Zoning Officer answers."
+  },
+  {
+   "status": "CLEAR",
+   "section": "302.1 / 302.2",
+   "message": "An undersized lot of record may be built on if yards, height and coverage are met; Supervisors may reduce side and rear yards, by not more than half without the Zoning Hearing Board."
+  },
+  {
+   "status": "CLEAR",
+   "section": "301.4",
+   "message": "Nonconforming structures may be extended or replaced with Zoning Hearing Board approval, but must meet area, yard and height rules."
+  },
+  {
+   "status": "CLEAR",
+   "section": "204.2 A-2 overlay",
+   "message": "A-2 Conservation overlays all land over 24 % slope and all identified floodplain. Dwellings are not in its permitted-use list."
+  },
+  {
+   "status": "CLEAR",
+   "section": "Amendment 3-2018",
+   "message": "Ord. 3-18 (passed 2018-12-18, read from the scan): house yards, height and the 10 % coverage are unchanged; pond wording removed; note 4 now only points to the subdivision ordinance for flag lots."
+  }
+ ],
+ "ozfs_feature": {
+  "type": "Feature",
+  "geometry": null,
+  "properties": {
+   "dist_name": "A-1 Agriculture",
+   "dist_abbr": "A-1",
+   "res_types_allowed": [
+    "1_unit"
+   ],
+   "constraints": {
+    "height": {
+     "max_val": [
+      {
+       "expression": "35"
+      }
+     ],
+     "notes": "Sec. 205"
+    },
+    "lot_coverage": {
+     "max_val": [
+      {
+       "expression": "0.1"
+      }
+     ],
+     "notes": "Sec. 205 as amended 2018: all buildings"
+    },
+    "lot_area_sf": {
+     "min_val": [
+      {
+       "expression": "87120"
+      }
+     ],
+     "notes": "Sec. 205"
+    },
+    "lot_width": {
+     "min_val": [
+      {
+       "expression": "250"
+      }
+     ],
+     "notes": "Sec. 205"
+    },
+    "setback_front": {
+     "min_val": [
+      {
+       "expression": "50"
+      }
+     ],
+     "notes": "Sec. 205, from the right-of-way line"
+    },
+    "setback_side_int": {
+     "min_val": [
+      {
+       "expression": "30"
+      }
+     ],
+     "notes": "Sec. 205; 15 by conditional use"
+    },
+    "setback_rear": {
+     "min_val": [
+      {
+       "expression": "50"
+      }
+     ],
+     "notes": "Sec. 205; 25 by conditional use"
+    }
+   }
+  }
+ }
+}

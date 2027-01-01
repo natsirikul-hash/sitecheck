@@ -1,0 +1,3 @@
+layer,jurisdiction,source_document,applies_to,data_file,verified,notes
+model_code,ICC,IRC 2021,one-family dwelling,,FALSE,Edition enforced in Pennsylvania from 2026
+zoning,Sample Township,Sample zoning ordinance (fictional),zoning,site.zoning,TRUE,Invented for the demo

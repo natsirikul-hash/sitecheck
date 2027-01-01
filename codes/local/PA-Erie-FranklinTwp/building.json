@@ -1,0 +1,51 @@
+{
+ "id": "local/PA-Erie-FranklinTwp/building",
+ "layer": "county",
+ "jurisdiction": "Franklin Township, Erie County, PA",
+ "title": "Franklin Township: UCC opt-out, stormwater, permits",
+ "sources": [
+  {
+   "doc": "Township zoning page",
+   "url": "https://franklintownship.info/zoning/"
+  },
+  {
+   "doc": "Stormwater Ord. 1-2011",
+   "url": "https://franklintownship.info/wp-content/uploads/2016/02/Stormwater-Management-Ordinance-1-2011.pdf"
+  },
+  {
+   "doc": "Third-party UCC inspectors",
+   "url": "https://franklintownship.info/third-party-ucc-inspectors/"
+  }
+ ],
+ "last_checked": "2026-12-21",
+ "verified": false,
+ "recheck_after_days": 365,
+ "notes": "Stormwater amendment 2-2018 not read. Stormwater Articles VIII-XIV not read.",
+ "findings": [
+  {
+   "status": "CLEAR",
+   "section": "UCC enforcement",
+   "message": "The township opted out of the UCC: it issues no building permit. The owner hires a certified third-party agency (three are listed on the township page)."
+  },
+  {
+   "status": "CLEAR",
+   "section": "Stormwater 302.D",
+   "message": "New impervious area: over 1,000 sf needs documentation; 2,500-5,000 sf needs volume controls and the Small Project application; over 5,000 sf a full plan. Proposed gravel counts as impervious."
+  },
+  {
+   "status": "CLEAR",
+   "section": "Stormwater 601",
+   "message": "Riparian buffer (50 ft, or 150 ft HQ/EV/impaired) is not required for a single-family residence.",
+   "applies_when": {
+    "occupancy": [
+     "IRC-1F"
+    ]
+   }
+  },
+  {
+   "status": "CLEAR",
+   "section": "Sewage",
+   "message": "On-lot septic must be approved by the Erie County Department of Health (zoning 205, special note)."
+  }
+ ]
+}

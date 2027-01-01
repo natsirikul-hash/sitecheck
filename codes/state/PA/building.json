@@ -1,0 +1,37 @@
+{
+ "id": "state/PA/building",
+ "layer": "state",
+ "jurisdiction": "Commonwealth of Pennsylvania",
+ "title": "Pennsylvania Uniform Construction Code (34 Pa. Code 403.21)",
+ "sources": [
+  {
+   "doc": "PA L&I UCC page",
+   "url": "https://www.pa.gov/en/agencies/dli/programs-services/labor-management-relations/bureau-of-occupational-and-industrial-safety/uniform-construction-code-home.html"
+  },
+  {
+   "doc": "Jensen Hughes code alert: PA adopts 2021 I-Codes",
+   "url": "https://www.jensenhughes.com/code-alerts/pennsylvania-adopts-2021-i-codes-into-the-ucc"
+  }
+ ],
+ "last_checked": "2026-12-21",
+ "verified": false,
+ "recheck_after_days": 365,
+ "notes": "Read as search extracts, not the regulation text itself.",
+ "findings": [
+  {
+   "status": "CLEAR",
+   "section": "PA UCC edition",
+   "message": "2021 I-Codes (IBC, IRC, IECC ...) with state amendments, effective 2026-01-01; new permit applications from 2026-07-01 use the 2021 edition regardless of contract date."
+  },
+  {
+   "status": "CLEAR",
+   "section": "PA UCC sprinklers",
+   "message": "Act 1 of 2011 removed the automatic sprinkler requirement for one- and two-family dwellings.",
+   "applies_when": {
+    "occupancy": [
+     "IRC-1F"
+    ]
+   }
+  }
+ ]
+}

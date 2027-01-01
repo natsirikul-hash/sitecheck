@@ -1,0 +1,23 @@
+{
+ "id": "state/PA/waterways",
+ "layer": "state",
+ "jurisdiction": "Commonwealth of Pennsylvania",
+ "title": "Dam safety and waterway management, 25 Pa. Code Ch. 105 (floodway definition)",
+ "sources": [
+  {
+   "doc": "25 Pa. Code 105.1",
+   "url": "https://law.cornell.edu/regulations/pennsylvania/25-Pa-Code-SS-105-1"
+  }
+ ],
+ "last_checked": "2026-12-21",
+ "verified": false,
+ "recheck_after_days": 365,
+ "notes": "Definition read as a search extract. Use for lots beside a stream.",
+ "findings": [
+  {
+   "status": "CLEAR",
+   "section": "105.1 floodway",
+   "message": "Where no FEMA map or study defines the 100-year floodway, it is assumed to reach 50 ft from the top of the stream bank, absent evidence to the contrary."
+  }
+ ]
+}

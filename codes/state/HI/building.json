@@ -1,0 +1,29 @@
+{
+ "id": "state/HI/building",
+ "layer": "state",
+ "jurisdiction": "State of Hawaii",
+ "title": "Hawaii State Building Code and State Residential Code (HRS 107)",
+ "sources": [
+  {
+   "doc": "Hawaii State Residential Code (IRC 2018 + state amendments)",
+   "user_supplied": true
+  },
+  {
+   "doc": "Hawaii State Energy Code amendments (IECC 2018)",
+   "user_supplied": true
+  }
+ ],
+ "last_checked": "2026-12-21",
+ "verified": true,
+ "recheck_after_days": 365,
+ "notes": "State default edition is newer than what Maui enforces; the county ordinance decides.",
+ "findings": [
+  {
+   "status": "INTERPRET",
+   "section": "IRC vs IBC",
+   "message": "Townhouses of not more than three stories with separate means of egress may be built under the State Residential Code (IRC 2018); engineered design is required over 3 stories or 3,000 sf gross. Stacked flats stay under the IBC.",
+   "question": "Design choice: townhouses/cottages (IRC) or stacked flats (IBC R-2)?",
+   "proposed": "Decide at concept stage."
+  }
+ ]
+}

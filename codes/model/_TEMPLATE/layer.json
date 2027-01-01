@@ -1,0 +1,15 @@
+{
+ "id": "model/IBC_20XX",
+ "layer": "model_code",
+ "jurisdiction": "ICC (United States)",
+ "title": "International Building Code 20XX",
+ "sources": [
+  {
+   "doc": "IBC 20XX",
+   "url": "https://codes.iccsafe.org"
+  }
+ ],
+ "last_checked": "YYYY-MM-DD",
+ "verified": false,
+ "recheck_after_days": 1095
+}

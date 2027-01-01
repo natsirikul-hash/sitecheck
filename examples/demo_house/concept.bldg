@@ -1,0 +1,31 @@
+{
+ "version": "0.5.0",
+ "notes": "Fictional two-storey house. The front setback fails on purpose.",
+ "bldg_info": {
+  "height_top": 28,
+  "height_eave": 20,
+  "footprint": 2400,
+  "setbacks": {
+   "front": 42,
+   "side_int": 25,
+   "rear": 60
+  }
+ },
+ "level_info": [
+  {
+   "level": 1,
+   "gross_fl_area": 2400
+  },
+  {
+   "level": 2,
+   "gross_fl_area": 1800
+  }
+ ],
+ "unit_info": [
+  {
+   "fl_area": 4200,
+   "bedrooms": 4,
+   "qty": 1
+  }
+ ]
+}

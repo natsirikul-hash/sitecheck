@@ -1,0 +1,43 @@
+{
+ "id": "local/PA-Erie-FranklinTwp/floodplain",
+ "layer": "county",
+ "jurisdiction": "Franklin Township, Erie County, PA",
+ "title": "Floodplain provisions, Zoning Ordinance 1-2015 Article 8",
+ "sources": [
+  {
+   "doc": "Zoning Ordinance 1-2015, Art. 8",
+   "url": "https://franklintownship.info/wp-content/uploads/2016/02/Zoning-Ordinance-1-2015.pdf"
+  }
+ ],
+ "last_checked": "2026-12-21",
+ "verified": false,
+ "recheck_after_days": 365,
+ "notes": "Read through a text extraction; check section wording in the PDF. Use only for lots touching an identified floodplain.",
+ "findings": [
+  {
+   "status": "CLEAR",
+   "section": "FP 804(A)",
+   "message": "New residential principal structures are prohibited in the identified floodplain; 803(B) covers them only under a variance (806)."
+  },
+  {
+   "status": "CLEAR",
+   "section": "FP 803(C)(1)",
+   "message": "Fill is prohibited in any identified floodplain."
+  },
+  {
+   "status": "CLEAR",
+   "section": "FP 807 / 803",
+   "message": "Regulatory flood elevation = 100-year elevation + 1.5 ft. Mechanical equipment not below it; electrical panels at least 3 ft above the 100-year elevation."
+  },
+  {
+   "status": "CLEAR",
+   "section": "FP 802(B)(3)",
+   "message": "Zone A without base flood elevations: use other acceptable sources, or the township may require an H&H study."
+  },
+  {
+   "status": "CLEAR",
+   "section": "FP 803(C)(3)",
+   "message": "No part of an on-site sewage system in the identified floodplain except in strict compliance with state and local rules."
+  }
+ ]
+}

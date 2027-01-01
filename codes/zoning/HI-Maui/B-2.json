@@ -1,0 +1,84 @@
+{
+ "id": "zoning/HI-Maui/B-2",
+ "layer": "zoning",
+ "jurisdiction": "Maui County, HI",
+ "title": "B-2 Community Business District, MCC 19.18",
+ "sources": [
+  {
+   "doc": "MCC 19.18.050 (eLaws copy)",
+   "url": "https://mauicounty.municipal.codes"
+  },
+  {
+   "doc": "Ord. 5473 (permitted uses)"
+  }
+ ],
+ "last_checked": "2026-12-21",
+ "verified": false,
+ "recheck_after_days": 365,
+ "notes": "Height and FAR from the eLaws copy; standards amended 2022-05-03 - confirm.",
+ "findings": [
+  {
+   "status": "CLEAR",
+   "section": "B-2 uses",
+   "message": "B-2 permits multifamily dwellings, duplexes and bungalow courts (Ord. 5473)."
+  },
+  {
+   "status": "INTERPRET",
+   "section": "B-2 height",
+   "message": "Code text found gives 90 ft; B-2 development standards were amended 2022-05-03 after a bill to cut B-2 to 45 ft.",
+   "question": "What is the current maximum building height in the B-2 district under MCC 19.18.050?",
+   "proposed": "Design to 45 ft until the current limit is confirmed."
+  },
+  {
+   "status": "CLEAR",
+   "section": "B-2 side/rear setback rule",
+   "message": "Side and rear setback is 0 or the same as the adjoining district, whichever is greater: needs the zoning of each neighbour."
+  }
+ ],
+ "ozfs_feature": {
+  "type": "Feature",
+  "geometry": null,
+  "properties": {
+   "dist_name": "B-2 Business - Community (MCC 19.18)",
+   "dist_abbr": "B-2",
+   "res_types_allowed": [
+    "2_fam",
+    "4_plus"
+   ],
+   "constraints": {
+    "far": {
+     "max_val": [
+      {
+       "expression": "2.0"
+      }
+     ],
+     "notes": "MCC 19.18.050: FAR 200% (eLaws copy; check for the 2022 amendment)."
+    },
+    "height": {
+     "max_val": [
+      {
+       "expression": "90"
+      }
+     ],
+     "notes": "MCC 19.18.050: 90 ft in the eLaws copy; a 2021 bill proposed 45 ft and B-2 standards were amended 2022-05-03 -> verify."
+    },
+    "setback_front": {
+     "min_val": [
+      {
+       "expression": "0"
+      }
+     ],
+     "notes": "Front: none."
+    },
+    "setback_side_int": {
+     "min_val": [
+      {
+       "expression": "0"
+      }
+     ],
+     "notes": "0 or the same as the adjoining zoning, whichever is greater."
+    }
+   }
+  }
+ }
+}

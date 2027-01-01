@@ -1,0 +1,74 @@
+{
+ "type": "FeatureCollection",
+ "version": "0.5.0",
+ "muni_name": "Sample Township (fictional)",
+ "date": "2026-12-21",
+ "definitions": {
+  "height": [
+   {
+    "condition": "True",
+    "expression": "height_top"
+   }
+  ]
+ },
+ "features": [
+  {
+   "type": "Feature",
+   "geometry": null,
+   "properties": {
+    "dist_name": "Rural Residential (fictional)",
+    "dist_abbr": "RR",
+    "res_types_allowed": [
+     "1_unit"
+    ],
+    "constraints": {
+     "height": {
+      "max_val": [
+       {
+        "expression": "35"
+       }
+      ],
+      "notes": "Sample Sec. 5"
+     },
+     "lot_coverage": {
+      "max_val": [
+       {
+        "expression": "0.15"
+       }
+      ],
+      "notes": "Sample Sec. 5"
+     },
+     "setback_front": {
+      "min_val": [
+       {
+        "expression": "50"
+       }
+      ],
+      "notes": "Sample Sec. 5, from the right-of-way line"
+     },
+     "setback_side_int": {
+      "min_val": [
+       {
+        "condition": "lot_width < 100",
+        "expression": "10"
+       },
+       {
+        "condition": "lot_width >= 100",
+        "expression": "max(15, 0.12 * lot_width)"
+       }
+      ],
+      "notes": "Sample Sec. 5: depends on lot width"
+     },
+     "setback_rear": {
+      "min_val": [
+       {
+        "expression": "40"
+       }
+      ],
+      "notes": "Sample Sec. 5"
+     }
+    }
+   }
+  }
+ ]
+}

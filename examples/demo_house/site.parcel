@@ -1,0 +1,170 @@
+{
+ "type": "FeatureCollection",
+ "version": "0.5.0",
+ "notes": "Fictional rectangular lot.",
+ "features": [
+  {
+   "type": "Feature",
+   "properties": {
+    "parcel_id": "demo_house",
+    "side": "centroid",
+    "lot_width": 150,
+    "lot_depth": 200,
+    "lot_area": 0.6887,
+    "lot_area_sf": 30000,
+    "lat": 41.0,
+    "lon": -78.0
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     75.0,
+     100.0
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "parcel_id": "demo_house",
+    "side": "front",
+    "seg": "AB",
+    "len_ft": 150,
+    "street": "Example Road",
+    "setbacks": [
+     {
+      "ft": 50,
+      "when": "front yard, from the right-of-way line",
+      "status": "CLEAR",
+      "source": "Sample Sec. 5"
+     }
+    ]
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      0,
+      0
+     ],
+     [
+      150,
+      0
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "parcel_id": "demo_house",
+    "side": "interior side",
+    "seg": "BC",
+    "len_ft": 200,
+    "street": null,
+    "setbacks": [
+     {
+      "ft": 18,
+      "when": "wall with openings",
+      "status": "CLEAR",
+      "source": "Sample Sec. 5"
+     },
+     {
+      "ft": 10,
+      "when": "wall without openings",
+      "status": "CONDITION",
+      "source": "Sample Sec. 5 (invented)"
+     }
+    ]
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      150,
+      0
+     ],
+     [
+      150,
+      200
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "parcel_id": "demo_house",
+    "side": "rear",
+    "seg": "CD",
+    "len_ft": 150,
+    "street": null,
+    "setbacks": [
+     {
+      "ft": 40,
+      "when": "rear yard",
+      "status": "CLEAR",
+      "source": "Sample Sec. 5"
+     },
+     {
+      "ft": 25,
+      "when": "rear yard, one storey only",
+      "status": "CONDITION",
+      "source": "Sample Sec. 5 (invented)"
+     }
+    ]
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      150,
+      200
+     ],
+     [
+      0,
+      200
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "parcel_id": "demo_house",
+    "side": "interior side",
+    "seg": "DA",
+    "len_ft": 200,
+    "street": null,
+    "setbacks": [
+     {
+      "ft": 18,
+      "when": "wall with openings",
+      "status": "CLEAR",
+      "source": "Sample Sec. 5"
+     },
+     {
+      "ft": 10,
+      "when": "wall without openings",
+      "status": "CONDITION",
+      "source": "Sample Sec. 5 (invented)"
+     }
+    ]
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      0,
+      200
+     ],
+     [
+      0,
+      0
+     ]
+    ]
+   }
+  }
+ ],
+ "crs_note": "Feet, x = east, y = true north, origin at the south-west corner."
+}

@@ -1,0 +1,12 @@
+{
+ "jurisdiction": "Franklin Township, Erie County, PA",
+ "about": "Answers from this place's officials that hold for the whole place. A matching section turns an INTERPRET item into CLEAR. Answers about one lot do not belong here.",
+ "answers": [],
+ "example": {
+  "date": "YYYY-MM-DD",
+  "from": "office (no personal names)",
+  "how": "email | meeting",
+  "section": "same text as the question's section",
+  "answer": "..."
+ }
+}

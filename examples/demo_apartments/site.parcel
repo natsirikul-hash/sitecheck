@@ -1,0 +1,125 @@
+{
+ "type": "FeatureCollection",
+ "version": "0.5.0",
+ "notes": "Fictional rectangular lot.",
+ "features": [
+  {
+   "type": "Feature",
+   "properties": {
+    "parcel_id": "demo_apartments",
+    "side": "centroid",
+    "lot_width": 160,
+    "lot_depth": 180,
+    "lot_area": 0.6612,
+    "lot_area_sf": 28800,
+    "lat": 20.89,
+    "lon": -156.5
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     80.0,
+     90.0
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "parcel_id": "demo_apartments",
+    "side": "front",
+    "seg": "AB",
+    "len_ft": 160,
+    "street": "Example Street",
+    "w_ft": 25,
+    "w_ft_low": 20
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      0,
+      0
+     ],
+     [
+      160,
+      0
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "parcel_id": "demo_apartments",
+    "side": "interior side",
+    "seg": "BC",
+    "len_ft": 180,
+    "street": null,
+    "w_ft": 10
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      160,
+      0
+     ],
+     [
+      160,
+      180
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "parcel_id": "demo_apartments",
+    "side": "rear",
+    "seg": "CD",
+    "len_ft": 160,
+    "street": null,
+    "w_ft": 20.5
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      160,
+      180
+     ],
+     [
+      0,
+      180
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "parcel_id": "demo_apartments",
+    "side": "interior side",
+    "seg": "DA",
+    "len_ft": 180,
+    "street": null,
+    "w_ft": 10
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      0,
+      180
+     ],
+     [
+      0,
+      0
+     ]
+    ]
+   }
+  }
+ ],
+ "crs_note": "Feet, x = east, y = true north, origin at the south-west corner."
+}

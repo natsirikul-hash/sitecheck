@@ -1,0 +1,28 @@
+{
+ "name": "Demo house (fictional)",
+ "location": {
+  "lat": 41.0,
+  "lon": -78.0
+ },
+ "code": {
+  "occupancy": "IRC-1F"
+ },
+ "wind": {
+  "from_deg": 250,
+  "label": "example wind",
+  "source": "invented for the demo"
+ },
+ "code_layers": [
+  "state/PA/building"
+ ],
+ "extra_findings": [
+  {
+   "status": "INTERPRET",
+   "layer": "Zoning",
+   "section": "deck in rear yard",
+   "message": "The sample ordinance does not say whether an open deck counts as a projection.",
+   "question": "May an uncovered deck project into the rear yard?",
+   "proposed": "Keep the deck outside the rear yard until answered."
+  }
+ ]
+}

@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+# your own filled ICC tables: never commit
+codes/model/*
+!codes/model/_TEMPLATE/
+# your own projects: surveys, briefs and client files stay private
+projects/

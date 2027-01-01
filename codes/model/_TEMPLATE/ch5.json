@@ -1,0 +1,175 @@
+{
+ "how_to_fill": "Copy this folder to codes/model/IBC_<year>. Fill Tables 504.3, 504.4, 506.2 (and 506.3.3) from your own copy of the code; Write \"UL\" where the code says UL (unlimited); null means not filled in yet, and the IBC check does not run while a cell it needs is null. Write area and height as plain numbers (24000, not 24,000). Then set filled to true. frontage_method: 'table_506_3_3' (2021 and later) or 'formula_weighted_W' (2018). Do not publish the filled file.",
+ "edition": "IBC 20XX",
+ "filled": false,
+ "verified": false,
+ "frontage_method": "table_506_3_3",
+ "table_506_3_3": [
+  [
+   [
+    0.0,
+    0.25
+   ],
+   {
+    "20-25": null,
+    "25-30": null,
+    "30+": null
+   }
+  ],
+  [
+   [
+    0.25,
+    0.5
+   ],
+   {
+    "20-25": null,
+    "25-30": null,
+    "30+": null
+   }
+  ],
+  [
+   [
+    0.5,
+    0.75
+   ],
+   {
+    "20-25": null,
+    "25-30": null,
+    "30+": null
+   }
+  ],
+  [
+   [
+    0.75,
+    1.01
+   ],
+   {
+    "20-25": null,
+    "25-30": null,
+    "30+": null
+   }
+  ]
+ ],
+ "height_ft": {
+  "R-2": {
+   "NS": {
+    "IA": null,
+    "IB": null,
+    "IIA": null,
+    "IIB": null,
+    "IIIA": null,
+    "IIIB": null,
+    "IV": null,
+    "VA": null,
+    "VB": null
+   },
+   "S13R": {
+    "IA": null,
+    "IB": null,
+    "IIA": null,
+    "IIB": null,
+    "IIIA": null,
+    "IIIB": null,
+    "IV": null,
+    "VA": null,
+    "VB": null
+   },
+   "S": {
+    "IA": null,
+    "IB": null,
+    "IIA": null,
+    "IIB": null,
+    "IIIA": null,
+    "IIIB": null,
+    "IV": null,
+    "VA": null,
+    "VB": null
+   }
+  }
+ },
+ "stories": {
+  "R-2": {
+   "NS": {
+    "IA": null,
+    "IB": null,
+    "IIA": null,
+    "IIB": null,
+    "IIIA": null,
+    "IIIB": null,
+    "IV": null,
+    "VA": null,
+    "VB": null
+   },
+   "S13R": {
+    "IA": null,
+    "IB": null,
+    "IIA": null,
+    "IIB": null,
+    "IIIA": null,
+    "IIIB": null,
+    "IV": null,
+    "VA": null,
+    "VB": null
+   },
+   "S": {
+    "IA": null,
+    "IB": null,
+    "IIA": null,
+    "IIB": null,
+    "IIIA": null,
+    "IIIB": null,
+    "IV": null,
+    "VA": null,
+    "VB": null
+   }
+  }
+ },
+ "area_sf": {
+  "R-2": {
+   "NS": {
+    "IA": null,
+    "IB": null,
+    "IIA": null,
+    "IIB": null,
+    "IIIA": null,
+    "IIIB": null,
+    "IV": null,
+    "VA": null,
+    "VB": null
+   },
+   "S13R": {
+    "IA": null,
+    "IB": null,
+    "IIA": null,
+    "IIB": null,
+    "IIIA": null,
+    "IIIB": null,
+    "IV": null,
+    "VA": null,
+    "VB": null
+   },
+   "S1": {
+    "IA": null,
+    "IB": null,
+    "IIA": null,
+    "IIB": null,
+    "IIIA": null,
+    "IIIB": null,
+    "IV": null,
+    "VA": null,
+    "VB": null
+   },
+   "SM": {
+    "IA": null,
+    "IB": null,
+    "IIA": null,
+    "IIB": null,
+    "IIIA": null,
+    "IIIB": null,
+    "IV": null,
+    "VA": null,
+    "VB": null
+   }
+  }
+ }
+}

@@ -4,6 +4,7 @@
   "lat": 41.0,
   "lon": -78.0
  },
+ "program": {"homes": 1, "residents": 6, "bedrooms": 4, "kitchens": 1, "paying_guests": false},
  "code": {
   "occupancy": "IRC-1F"
  },

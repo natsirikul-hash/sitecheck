@@ -32,6 +32,9 @@ import os
 import re
 from dataclasses import dataclass, field
 
+from .program import apply_program
+from .summary import summary_md
+
 PKG = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 LIBRARY = os.environ.get("SITECHECK_LIBRARY") or os.path.join(PKG, "codes")
 RULES = os.path.join(LIBRARY, "model")
@@ -62,11 +65,13 @@ class Finding:
     proposed: str = ""
     ask: str = ""                # who answers it, when it is not the usual office for the layer
     verified: object = None     # PASS / FAIL: was the limit checked against the source? None = not recorded
+    source: str = ""            # the law it comes from, for the list of laws used
 
 
 @dataclass
 class Report:
     items: list = field(default_factory=list)
+    limits: list = field(default_factory=list)      # numeric limits: name, op, limit, actual, source
 
     def add(self, *a, **k):
         self.items.append(Finding(*a, **k))
@@ -141,9 +146,10 @@ def apply_library(proj, zoning, rpt):
             if occ and f.get("applies_when", {}).get("occupancy") and occ not in f["applies_when"]["occupancy"]:
                 continue
             rpt.add(f["status"], tag, f["section"], f["message"],
-                    question=f.get("question", ""), proposed=f.get("proposed", ""), ask=f.get("ask", ""))
+                    question=f.get("question", ""), proposed=f.get("proposed", ""), ask=f.get("ask", ""), source=meta["title"])
         if meta.get("ozfs_feature"):
             abbr = meta["ozfs_feature"]["properties"].get("dist_abbr")
+            meta["ozfs_feature"]["properties"]["law"] = meta["title"]
             meta["ozfs_feature"]["properties"]["verified"] = bool(meta.get("verified", False))
             if not any(x["properties"].get("dist_abbr") == abbr for x in zoning["features"]):
                 zoning["features"].insert(0, meta["ozfs_feature"])
@@ -191,11 +197,11 @@ def ozfs_variables(bldg, parcel_feature):
         "_has_design": True,
         "height_top": bi.get("height_top"),
         "height_eave": bi.get("height_eave"),
-        "stories": len(bldg["level_info"]),
+        "stories": len(bldg["level_info"]) or None,
         "total_units": sum(u["qty"] for u in bldg["unit_info"]),
         "fl_area": fl_area,
-        "max_story_area": max(l["gross_fl_area"] for l in bldg["level_info"]),
-        "far": fl_area / lot_sf if lot_sf else None,
+        "max_story_area": max((l["gross_fl_area"] for l in bldg["level_info"]), default=None),
+        "far": fl_area / lot_sf if lot_sf and fl_area else None,
         "lot_coverage": bi["footprint"] / lot_sf if bi.get("footprint") and lot_sf else None,
     })
     for k, d in (bi.get("setbacks") or {}).items():
@@ -299,6 +305,7 @@ def check_zoning(zoning, var, rpt):
         note["height"] = " (to the top of the building: no height definition in site.zoning)"
     for feat in zoning["features"]:
         dist = feat["properties"]["dist_abbr"]
+        law = feat["properties"].get("law") or f"Zoning: {feat['properties'].get('dist_name') or dist}"
         for name, c in feat["properties"]["constraints"].items():
             sec = f"{dist}.{name}"
             for side, op in (("max_val", "<="), ("min_val", ">=")):
@@ -308,17 +315,18 @@ def check_zoning(zoning, var, rpt):
                 actual = var.get(name)
                 if maybe:
                     rpt.add(INTERPRET, "Zoning", sec, f"{side} unresolved: {why}.",
-                            question=f"Clarify {name} for district {dist}.", proposed="—")
+                            question=f"Clarify {name} for district {dist}.", proposed="—", source=law)
                     continue
-                rpt.add(CLEAR, "Zoning", sec, f"{name} {op} {lim:g}  ({c.get('notes', '')})", lim)
+                rpt.add(CLEAR, "Zoning", sec, f"{name} {op} {lim:g}  ({c.get('notes', '')})", lim, source=law)
+                rpt.limits.append({"name": name, "op": op, "limit": lim, "actual": actual, "source": f"{dist}, {c['notes']}" if c.get("notes") else dist})
                 if actual is None:
                     if var.get("_has_design"):
-                        rpt.add(MISSING, "Zoning", sec, f"Design value for {name} not known yet.")
+                        rpt.add(MISSING, "Zoning", sec, f"Design value for {name} not known yet.", source=law)
                     continue
                 ok = actual <= lim if op == "<=" else actual >= lim
                 rpt.add(PASS if ok else FAIL, "Zoning", sec,
                         f"design {name} = {actual:.2f} vs limit {lim:g}{note.get(name, '')}",
-                        verified=feat["properties"].get("verified"))
+                        verified=feat["properties"].get("verified"), source=law)
     return var
 
 
@@ -374,6 +382,11 @@ def ibc_options(code, occ, sprk, stories, If):
     return rows
 
 
+# how the IBC items are named in the limits table. IBC height is measured from grade plane, so it stays apart from zoning height.
+IBC_NAMES = {"height": "IBC height (ft)", "stories": "IBC stories", "building area": "IBC total floor area (sf)",
+             "largest story area": "IBC floor area of one story (sf)"}
+
+
 def check_ibc(code, var, ctype, occ, sprk, If, rpt):
     h = code["height_ft"][occ][sprk][ctype]
     s = code["stories"][occ][sprk][ctype]
@@ -389,10 +402,11 @@ def check_ibc(code, var, ctype, occ, sprk, If, rpt):
                                    ("building area", var["fl_area"], aa, "506.2", "area_sf"),
                                    ("largest story area", var["max_story_area"], one, "506.2 per story", "area_sf")):
         if lim is None:
-            rpt.add(PASS, "IBC", sec, f"{tag}: {name} unlimited", verified=checked(tbl))
+            rpt.add(PASS, "IBC", sec, f"{tag}: {name} unlimited", verified=checked(tbl), source=code["edition"])
         else:
             rpt.add(PASS if actual <= lim else FAIL, "IBC", sec,
-                    f"{tag}: design {name} {actual:,.0f} vs allowed {lim:,.0f}", verified=checked(tbl))
+                    f"{tag}: design {name} {actual:,.0f} vs allowed {lim:,.0f}", verified=checked(tbl), source=code["edition"])
+            rpt.limits.append({"name": IBC_NAMES[name], "op": "<=", "limit": lim, "actual": actual, "source": f"{code['edition']} {sec}, Type {ctype}"})
 
 
 # ---------------------------------------------------------------------------
@@ -476,13 +490,13 @@ def questions_md(rpt):
     return out
 
 
-def to_markdown(title, rpt, rows):
+def to_markdown(title, rpt, rows, summary=()):
     n_open = sum(len(v) for v in open_questions(rpt).values())
     out = [f"# {title}", "",
            f"**{len(rpt.by(PASS))} pass · {len(rpt.by(FAIL))} fail · {n_open} questions to answer · "
            f"{len(rpt.by(MISSING))} missing data**", "",
            "Only the laws in the pass and fail lists were compared with the design. "
-           "The rules under \"Design limits\" are for information and are not a pass.", ""]
+           "The rules under \"Design limits\" are for information and are not a pass.", "", *summary]
     listed = lambda st: ([f"## {HEAD[st]}", ""] + [f"- **[{f.layer} · {f.section}]** {f.message}" for f in rpt.by(st)] + [""]
                          if rpt.by(st) else [])
     out += listed(FAIL) + passes_md(rpt) + questions_md(rpt) + listed(MISSING) + listed(CLEAR)
@@ -542,21 +556,25 @@ def ibc_checks(proj, zoning, var, sides, r):
     """IBC Chapter 5 for the occupancy in project.json. Returns the options table (may be empty)."""
     global OPT_LABEL
     c = proj["code"]
+    lacking = [k for k in ("occupancy", "edition", "sprinkler", "construction_type") if not c.get(k)]
+    if lacking:
+        r.add(MISSING, "IBC", "Chapter 5", "IBC check not run: project.json > code has no " + ", no ".join(lacking) + ".", source="IBC")
+        return []
     occ, sprk, ctype = c["occupancy"], c["sprinkler"], c["construction_type"]
     OPT_LABEL = f"{occ}, {sprk}"
     path = edition_path(c["edition"])
     code = load(path) if os.path.exists(path) else None
     if not template_filled(code):
         r.add(MISSING, "IBC", "Chapter 5", f"No table values for {c['edition']}. ICC values are not shipped with sitecheck: "
-              "copy codes/model/_TEMPLATE, fill it in from your own copy of the code, set \"filled\": true.")
+              "copy codes/model/_TEMPLATE, fill it in from your own copy of the code, set \"filled\": true.", source=c["edition"])
         return []
     if occ not in code["height_ft"]:
-        r.add(MISSING, "IBC", "Chapter 5", f"Occupancy {occ} is not in the {c['edition']} table yet.")
+        r.add(MISSING, "IBC", "Chapter 5", f"Occupancy {occ} is not in the {c['edition']} table yet.", source=c["edition"])
         return []
     bad = table_problems(code, occ, sprk)
     if bad:
         r.add(MISSING, "IBC", "Chapter 5", f"IBC check not run: {len(bad)} table cells for {occ}, {sprk} are empty or not a number "
-              "(write \"UL\" for unlimited). First ones: " + "; ".join(bad[:8]))
+              "(write \"UL\" for unlimited). First ones: " + "; ".join(bad[:8]), source=c["edition"])
         return []
     code = read_unlimited(code)
     segs = [(s.get("seg", "?"), s["len_ft"], s.get("w_ft")) for s in sides]
@@ -567,18 +585,24 @@ def ibc_checks(proj, zoning, var, sides, r):
         if low != segs and f.status == INTERPRET and f.section == "506.3.2":
             continue  # estimated W: covered by the right-of-way question below
         f.section = "W as entered · " + f.section
+        f.source = code["edition"]
         r.items.append(f)
     if low != segs:
         for f in rB.items:
             if f.status == CLEAR:
                 f.section = "W low · " + f.section
+                f.source = code["edition"]
                 r.items.append(f)
         r.add(INTERPRET, "IBC", "506.3.2 W (street width)",
               f"If = {If_A:.3f} with W as entered, {If_B:.3f} with the low values.",
               question="What is the full right-of-way width of each street at this lot? (W = building setback + entire street width, IBC 506.3.2)",
-              proposed=f"Use If = {min(If_A, If_B):.3f} until the widths are confirmed.")
+              proposed=f"Use If = {min(If_A, If_B):.3f} until the widths are confirmed.", source=code["edition"])
     If = min(If_A, If_B)
     if not var.get("_has_design"):
+        return ibc_options(code, occ, sprk, 1, If)
+    lacking = [n for n in ("height_top", "stories") if not var.get(n)]
+    if lacking:
+        r.add(MISSING, "IBC", "Chapter 5", f"IBC check not run: the design file has no {' and no '.join(lacking)}.", source=code["edition"])
         return ibc_options(code, occ, sprk, 1, If)
     check_ibc(code, var, ctype, occ, sprk, If, r)
 
@@ -600,7 +624,6 @@ def ibc_checks(proj, zoning, var, sides, r):
 
 def run(folder):
     proj = load(os.path.join(folder, "project.json"))
-    irc = str(proj["code"].get("occupancy", "")).startswith("IRC")
     with open(os.path.join(folder, "specfile.csv"), encoding="utf-8") as fh:
         spec = list(csv.DictReader(fh))
     zoning = load(os.path.join(folder, "site.zoning"))
@@ -611,17 +634,20 @@ def run(folder):
     bldg = load(os.path.join(folder, designs[0])) if designs else None
 
     r = Report()
+    apply_program(proj, bldg, r)        # may fill in the occupancy, so it comes first
+    irc = str(proj["code"].get("occupancy", "")).startswith("IRC")
     compare_layers(spec, r)
     used = apply_library(proj, zoning, r)
     var = check_zoning(zoning, ozfs_variables(bldg, parcel), r)
     for e in proj.get("extra_findings", []):
         r.add(e["status"], e["layer"], e["section"], e["message"],
-              question=e.get("question", ""), proposed=e.get("proposed", ""), ask=e.get("ask", ""))
+              question=e.get("question", ""), proposed=e.get("proposed", ""), ask=e.get("ask", ""),
+              source=e.get("source") or f"Project notes: {e['layer']}")
     opts = [] if irc else ibc_checks(proj, zoning, var, sides, r)
 
     apply_interpretations(proj, r)
-    path = "IRC house" if irc else f"IBC {proj['code']['occupancy']}"
-    md = to_markdown(f"{proj['name']} · code check ({path}, {designs[0] if designs else 'no design yet'})", r, opts)
+    path = "IRC house" if irc else f"IBC {proj['code'].get('occupancy') or 'occupancy not known'}"
+    md = to_markdown(f"{proj['name']} · code check ({path}, {designs[0] if designs else 'no design yet'})", r, opts, summary_md(proj, zoning, var, r, bldg))
     head, sep, foot = md.rpartition("\n---\n")
     md = head + library_md(used) + sep + foot
     out = os.path.join(folder, "report_code_check.md")

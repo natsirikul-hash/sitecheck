@@ -41,7 +41,26 @@ skill: `SKILL.md` tells the AI how to find the sources and fill in the files.
 | CONFLICT | two rules disagree |
 | MISSING | data not known yet |
 
-`report_code_check.md` starts with what fails, then **Laws that pass** (with a column that says whether
+`report_code_check.md` opens with three short parts:
+
+- **What this building is under the codes**: the occupancy group, code path, construction type and zoning, tested
+  against the number of homes and stories. You choose the group in `project.json`, or let the script suggest it from
+  your program requirements (below). It does not read drawings.
+- **What limits this design**: every limit with a number, tightest first, with the rule that governs.
+- **Laws used**: what was compared, what is only a rule to follow, what is open, and what sitecheck does not check.
+
+**Program requirements.** Add `program` to `project.json` and leave `occupancy` out to get a suggested group with reasons:
+
+```json
+"program": {"homes": 1, "residents": 6, "bedrooms": 4, "bathrooms": 4, "kitchens": 1, "paying_guests": false}
+```
+
+Bedrooms and bathrooms alone do not settle the group: four bedrooms can be one house or four apartments. What settles it
+is the number of complete homes, how long people stay, who pays, how many people there are, and care. Leave out what you
+do not know: it becomes a question. If you entered another group, the report shows a conflict. All fields are listed in
+`sitecheck/program.py`. The limits were read in the 2021 editions; other editions and state amendments can differ.
+
+After that comes what fails, then **Laws that pass** (with a column that says whether
 the limit was checked against the source) and **Questions to answer for this project**, grouped by who
 can answer, each with a space for the answer. A finding goes to the building official or the planning /
 zoning office by its `layer`; add `"ask": "State environmental agency"` to a finding to send it elsewhere.

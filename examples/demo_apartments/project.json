@@ -4,6 +4,7 @@
   "lat": 20.89,
   "lon": -156.5
  },
+ "program": {"homes": 30, "bedrooms": 60, "stay": "long"},
  "code": {
   "edition": "model/IBC_2018",
   "occupancy": "R-2",

@@ -7,6 +7,8 @@ import pytest
 
 from sitecheck import code_check as cc
 from sitecheck import setback_plan as sp
+from sitecheck import program
+from sitecheck import summary
 from sitecheck import sun_wind
 from sitecheck.solar import key_days
 
@@ -187,6 +189,130 @@ def test_official_answer_clears_the_question(tmp_path, lib):
     p.write_text(json.dumps(d), encoding="utf-8")
     _, r = cc.run(project(tmp_path, "demo_apartments"))
     assert any(f.section == "B-2 height" and f.status == cc.CLEAR and "45 ft" in f.message for f in r.items)
+
+
+# --- what the building is, laws used, what limits it ------------------------
+def test_occupancy_is_tested_against_the_design():
+    got = lambda occ, **v: [r for r, _ in summary.class_checks(occ, v)]
+    assert got("IRC-1F", total_units=1, stories=2) == ["fits", "fits"]
+    assert got("IRC-1F", total_units=4, stories=4) == ["DOES NOT FIT", "DOES NOT FIT"]
+    assert got("R-2", total_units=2, stories=3) == ["DOES NOT FIT"] and got("R-2", total_units=3) == ["fits"]
+    assert got("IRC-1F", total_units=0, stories=None) == ["not known", "not known"]      # never a silent "fits"
+    assert summary.group_info("A-2")[1] == "IBC 303" and "Not in" in summary.group_info("XYZ")[0]
+
+
+@pytest.mark.parametrize("units,allowed,want", [(1, ["1_unit"], "fits"), (30, ["2_fam", "4_plus"], "fits"), (5, ["4+_unit"], "fits"),
+                                                (3, ["1_unit", "4_plus"], "ask"), (2, None, "not known"), (0, ["1_unit"], "not known")])
+def test_homes_allowed_in_the_district(units, allowed, want):
+    z = {"features": [{"properties": {"dist_abbr": "Z", "res_types_allowed": allowed}}]}
+    assert [r for r, _ in summary.use_checks(z, {"total_units": units})] == [want]
+
+
+def test_limits_table_takes_the_strictest_rule_and_sorts_by_room():
+    r = cc.Report()
+    z = lambda ab, **c: {"properties": {"dist_abbr": ab, "constraints": c}}
+    lim = lambda side, v: {side: [{"expression": str(v)}]}
+    cc.check_zoning({"features": [z("LOOSE", height=lim("max_val", 90), setback_front=lim("min_val", 10)),
+                                  z("TIGHT", height=lim("max_val", 30), setback_front=lim("min_val", 20), far=lim("max_val", 2))]},
+                    {"height": 29, "setback_front": 15, "_has_design": True}, r)
+    rows = [x for x in summary.limits_md(r) if x.startswith("| ")][1:]
+    assert "front setback" in rows[0] and "at least 20" in rows[0] and "LIMIT NOT MET" in rows[0] and "10 (LOOSE)" in rows[0]
+    assert "height" in rows[1] and "at most 30" in rows[1] and "**tight**" in rows[1]
+    assert "FAR" in rows[2] and "not known" in rows[2]
+
+
+def test_report_starts_with_the_summary(tmp_path):
+    out, r = cc.run(project(tmp_path, "demo_house"))
+    md = open(out, encoding="utf-8").read()
+    heads = [md.index(h) for h in ("## What this building is under the codes", "## What limits this design", "## Laws used", "## Design fails")]
+    assert heads == sorted(heads) and "**IRC-1F**" in md and "stairs, handrails and ramps (R311)" in md
+    over = [x for x in md.split("\n") if "LIMIT NOT MET" in x]
+    assert len(over) == len(r.by(cc.FAIL)) == 1
+
+
+def test_design_without_floor_areas_does_not_stop_the_run(tmp_path, lib):
+    for name, code in (("demo_house", {}), ("demo_apartments", {"edition": "model/FAKE"})):
+        p = project(tmp_path, name, **code)
+        f = os.path.join(p, "concept.bldg")
+        d = cc.load(f)
+        d["level_info"] = []
+        json.dump(d, open(f, "w"))
+        _, r = cc.run(p)
+    assert any("no stories" in x.message for x in r.by(cc.MISSING)) and not any(x.layer == "IBC" and x.status == cc.PASS for x in r.items)
+
+
+# --- occupancy suggested from the program requirements ----------------------
+@pytest.mark.parametrize("prog,stories,group,open_questions", [
+    ({"homes": 1, "paying_guests": False}, 2, "IRC-1F", 0),
+    ({"homes": 1, "bedrooms": 4, "bathrooms": 4}, 2, "IRC-1F", 1),                       # does anyone pay to stay?
+    ({"homes": 2, "paying_guests": False}, 3, "IRC-2F", 0),
+    ({"homes": 1, "paying_guests": False}, 4, "R-3", 0),
+    ({"homes": 3, "stay": "long"}, 2, "R-2", 0),
+    ({"homes": 3, "stay": "long", "townhouse": True}, 3, "IRC-TH", 0),
+    ({"homes": 3, "stay": "long", "townhouse": True}, 4, "R-2", 1),
+    ({"bedrooms": 4, "bathrooms": 4, "residents": 8}, 2, "", 1),                         # a house or four apartments?
+    ({"sleeping_rooms": 6, "residents": 10, "stay": "short"}, 2, "R-3", 1),
+    ({"sleeping_rooms": 6, "residents": 11, "stay": "short"}, 2, "R-1", 1),
+    ({"sleeping_rooms": 8, "residents": 16, "stay": "long"}, 2, "R-3", 1),
+    ({"sleeping_rooms": 8, "residents": 17, "stay": "long"}, 2, "R-2", 1),
+    ({"sleeping_rooms": 8}, 2, "", 1),
+    ({"people_in_care": 6}, 1, "R-4", 1), ({"people_in_care": 16}, 1, "R-4", 1), ({"people_in_care": 17}, 1, "I-1", 1),
+    ({"homes": 1, "people_in_care": 5, "paying_guests": False}, 1, "IRC-1F", 0),
+    ({"homes": 1, "guest_rooms": 5, "residents": 10, "owner_lives_there": True}, 2, "IRC-1F", 0),
+    ({"homes": 1, "guest_rooms": 5, "residents": 10, "owner_lives_there": False}, 2, "R-3", 0),
+    ({"homes": 1, "guest_rooms": 6, "residents": 10, "owner_lives_there": True}, 2, "", 1),
+    ({"homes": 1, "guest_rooms": 5, "residents": 11, "owner_lives_there": True, "stay": "short"}, 2, "R-1", 1),
+    ({"homes": 1, "kitchens": 2, "paying_guests": False}, 2, "IRC-1F", 1),
+    ({}, None, "", 1)])
+def test_group_from_program(prog, stories, group, open_questions):
+    s = program.suggest(prog, stories)
+    assert (s.group, len(s.asks)) == (group, open_questions)
+
+
+def test_rented_rooms_bring_the_sprinkler_condition():
+    s = program.suggest({"homes": 1, "guest_rooms": 2, "residents": 6, "owner_lives_there": True}, 2)
+    assert any("sprinklers" in n for n in s.needs)
+    assert not program.suggest({"homes": 1, "paying_guests": False}, 2).needs
+
+
+def test_program_values_that_cannot_be_read_are_named():
+    s = program.suggest({"homes": "one", "residents": -2, "stay": "weekend", "paying_guests": "no", "bedroms": 4})
+    assert sorted(s.bad) == ["bedroms", "homes", "paying_guests", "residents", "stay"] and s.group == ""
+
+
+def test_program_against_the_design():
+    got = lambda p, *u: [r for r, _ in program.design_checks(p, {"unit_info": list(u)})]
+    assert got({"homes": 2, "bedrooms": 4}, {"bedrooms": 2, "qty": 2}) == ["fits", "fits"]
+    assert got({"homes": 1, "bedrooms": 4}, {"bedrooms": 3, "qty": 1}) == ["fits", "DOES NOT FIT"]
+    assert got({"bathrooms": 4}, {"bedrooms": 3, "qty": 1}) == ["not known"] and got({"homes": 1}) == ["not known"]
+
+
+def with_program(tmp_path, name, prog, occupancy):
+    p = project(tmp_path, name)
+    f = os.path.join(p, "project.json")
+    d = cc.load(f)
+    d["program"] = prog
+    d["code"]["occupancy"] = occupancy
+    json.dump(d, open(f, "w"))
+    out, r = cc.run(p)
+    return open(out, encoding="utf-8").read(), r
+
+
+def test_program_fills_in_an_empty_occupancy(tmp_path):
+    md, r = with_program(tmp_path, "demo_house", {"homes": 1, "paying_guests": False}, None)
+    assert "**IRC-1F**" in md and "A person must confirm it" in md and "code check (IRC house" in md
+    assert not [x for x in r.items if x.layer == "IBC"]
+
+
+def test_program_that_disagrees_is_a_conflict_and_keeps_what_was_entered(tmp_path):
+    md, r = with_program(tmp_path, "demo_house", {"homes": 4, "stay": "long"}, "IRC-1F")
+    assert "**IRC-1F**" in md and any(x.layer == "Program" and "R-2" in x.message for x in r.by(cc.CONFLICT))
+
+
+def test_group_that_cannot_be_told_does_not_run_the_ibc_tables(tmp_path, lib):
+    md, r = with_program(tmp_path, "demo_apartments", {"bedrooms": 4}, None)
+    assert "cannot be told yet" in md and any("no occupancy" in x.message for x in r.by(cc.MISSING))
+    assert not [x for x in r.items if x.layer == "IBC" and x.status == cc.PASS]
 
 
 # --- sun ------------------------------------------------------------------

@@ -4,6 +4,65 @@
 
 Only the laws in the pass and fail lists were compared with the design. The rules under "Design limits" are for information and are not a pass.
 
+## What this building is under the codes
+
+| Item | Result | Where it is defined |
+|---|---|---|
+| Occupancy | **R-2**: More than two homes, or shared sleeping rooms, for long stays, such as apartments | IBC 310 |
+| Code path | International Building Code, IBC 2018 | IBC 101.2 |
+| Construction type | VA: any material the code allows, such as light wood frame | IBC 602 |
+| Sprinklers | S13R: sprinklers to NFPA 13R | IBC 903.3.1 |
+| Zoning layer | B-2 Business - Community (MCC 19.18) | B-2 rules in the zoning file |
+
+The group comes from `project.json`: a person chose it. Test against the design data:
+
+- **fits**: 30 home(s), R-2 needs 3 or more.
+- **fits**: B-2 Business - Community (MCC 19.18) (B-2) allows: 2_fam, 4_plus. The design has 30 home(s)
+
+### From the program requirements
+
+**Suggested group: R-2**
+
+- 30 homes, taken as one building: more than two is outside the IRC and R-3 (IBC 310.3, IRC R101.2). Homes split over several buildings: run each building on its own
+
+| Program | Given | What it decides |
+|---|---|---|
+| homes | 30 | decides house (IRC) or apartments (R-2) |
+| residents | not known | limits of 10 and 16 people in the R groups |
+| bedrooms | 60 | escape openings (IRC R310) and often the septic size; does not decide the group |
+| bathrooms | not known | plumbing and drains; does not decide the group |
+| kitchens | not known | a second full kitchen can make a second home |
+| paying guests | not known | house or lodging |
+| stay | long | 30 days: short stays point to R-1 |
+
+- **fits**: homes: the program asks for 30, the design has 30
+- **fits**: bedrooms: the program asks for 60, the design has 60
+
+## What limits this design
+
+Tightest first. One row per item, with the strictest rule that was found.
+
+| Item | Limit | Design | Room left | Result | Rule that governs | Other rules |
+|---|---|---|---|---|---|---|
+| floor area ratio (FAR) | at most 2 | 0.938 | +53% | room left | B-2, MCC 19.18.050: FAR 200% (eLaws copy; check for the 2022 amendment) | - |
+| height (ft) | at most 90 | 36 | +60% | room left | B-2, MCC 19.18.050: 90 ft in the eLaws copy; a 2021 bill proposed 45 ft and B-2 standards were amended 2022-05-03 -> verify | - |
+| front setback (ft) | at least 0 | 10 | +100% | room left | B-2, Front: none | - |
+| side setback (ft) | at least 0 | 10 | +100% | room left | B-2, 0 or the same as the adjoining zoning, whichever is greater | - |
+
+Only limits with a number are here. Rules in words are under "Design limits", and open questions can add more limits.
+
+## Laws used
+
+| Law | Compared with the design | Limit or rule to follow | Open question or missing |
+|---|---|---|---|
+| Hawaii State Building Code and State Residential Code (HRS 107) | - | - | IRC vs IBC |
+| Maui County Building Code MCC 16.26C (Ord. 5508) and administrative code 16.25 (Ord. 5507) | - | MCC 16.26C (Ord. 5508); 16.26C.903.2.8 sprinklers; 16.26C.1100 accessibility; 16.26C.1202 ventilation | 16.26C.705.1 exterior walls |
+| Maui County Energy Code MCC 16.16C (Ord. 5455), IECC 2018 + state amendments | - | MCC 16.16C R401.2.1 tropical zone; MCC 16.16C C406.10 EV | - |
+| B-2 Community Business District, MCC 19.18 | B-2.far; B-2.height; B-2.setback_front; B-2.setback_side_int | B-2 uses; B-2 side/rear setback rule | B-2 height |
+| model/IBC_2018 | - | - | Chapter 5 |
+
+**Not checked by sitecheck, but the IBC normally covers them too:** mixed occupancies (508); fire ratings by construction type (Ch. 6); fire walls, openings and separation (Ch. 7); fire protection systems (Ch. 9); exits (Ch. 10); accessibility (Ch. 11); structure (Ch. 16 and after); energy code.
+
 ## Laws that pass
 
 | Law | Result | Limit checked against the source |

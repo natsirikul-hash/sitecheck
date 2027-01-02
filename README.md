@@ -7,9 +7,6 @@ clear, which need a question to the building official, and where the sun and win
 > incomplete or out of date. A licensed architect or engineer and the local building official must
 > confirm anything used for a permit. No warranty: see `LICENSE`.
 
-**ภาษาไทย:** เครื่องมือช่วยเช็คกฎหมายอาคารและผังเมืองของที่ดินในสหรัฐฯ ก่อนเริ่มออกแบบ แยกกฎที่ชัดเจนออกจากข้อที่ต้องถามเจ้าหน้าที่
-เป็นเครื่องมือเพื่อการศึกษา ห้ามใช้ยื่นขออนุญาตโดยไม่มีผู้มีใบอนุญาตตรวจ ใครก็นำไปพัฒนาต่อได้ (MIT)
-
 ## The idea
 
 A clear rule goes straight into the design limits. **An unclear rule is never settled silently: it
